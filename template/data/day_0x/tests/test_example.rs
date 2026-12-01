@@ -5,7 +5,7 @@ use std::path::PathBuf;
 
 #[test]
 fn test_example() -> Result<(), Box<dyn std::error::Error>> {
-    let mut cmd = cargo_bin_cmd!("day_0x")?;
+    let mut cmd = cargo_bin_cmd!("day_0x");
 
     let mut file_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     file_path.push("example.txt");
