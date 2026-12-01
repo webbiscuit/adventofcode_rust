@@ -18,7 +18,7 @@ impl IdList {
         Self(ids)
     }
 
-    fn ordered_by_frequency(&self) -> Vec::<(ContainerIdNumber, usize)> {
+    fn ordered_by_frequency(&self) -> Vec<(ContainerIdNumber, usize)> {
         let mut counter = HashMap::<ContainerIdNumber, usize>::new();
 
         for id in &self.0 {
@@ -26,7 +26,7 @@ impl IdList {
         }
 
         let mut entries: Vec<_> = counter.into_iter().collect();
-        entries.sort_unstable_by_key(|e| e.1);
+        entries.sort_unstable_by_key(|(_,frequency)| *frequency);
 
         entries
     }
